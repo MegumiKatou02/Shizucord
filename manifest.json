@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "Shizucord",
+  "version": "2.0.0",
+  "description": "Lấy emoji từ Discord",
+  
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  
+  "content_scripts": [
+    {
+      "matches": ["*://discord.com/*", "*://*.discord.com/*"],
+      "js": [
+        "src/utils/storage-utils.js",
+        "src/utils/emoji-utils.js",
+        "discord-tracker.js"
+      ]
+    }
+  ],
+  
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Shizucord - Emoji Master Collection"
+  },
+  
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+X",
+        "mac": "Command+Shift+X"
+      },
+      "description": "Open Shizucord emoji collection"
+    }
+  },
+
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "32": "assets/icons/icon32.png", 
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  },
+
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "src/core/*.js",
+        "src/utils/*.js",
+        "src/tracker/*.js"
+      ],
+      "matches": ["*://discord.com/*", "*://*.discord.com/*"]
+    }
+  ]
+}
